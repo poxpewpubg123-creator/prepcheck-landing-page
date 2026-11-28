@@ -1,0 +1,601 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PrepCheck — Thẩm định thực địa &amp; Sàng lọc rủi ro F&amp;B trong 72 giờ</title>
+  <meta name="description" content="Dịch vụ thẩm định thực địa ẩn danh, đối chiếu POS bằng OCR/AI và rà 10 bẫy hợp đồng mặt bằng trong 72 giờ cho thương vụ sang nhượng &amp; nhượng quyền F&amp;B 100 triệu – 1 tỷ đồng." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700&family=JetBrains+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400;1,6..72,500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main-content" data-i18n="skip">Chuyển đến nội dung chính</a>
+
+  <!-- Subtle warm paper texture overlay -->
+  <div class="paper-grain" aria-hidden="true"></div>
+
+  <header class="site-header" id="top">
+    <div class="container header-inner">
+      <a class="brand" href="#top" aria-label="PrepCheck Trang chủ">
+        <svg class="brand-mark" width="28" height="28" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+          <rect x="1.5" y="1.5" width="25" height="25" rx="7" fill="#FAF8F5" stroke="#141413" stroke-width="1.5" />
+          <path d="M8.5 14.5L12.2 18.2L19.8 10.2" stroke="#D95D39" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+          <circle cx="20.5" cy="7.5" r="2" fill="#1F7A5C" />
+        </svg>
+        <span class="brand-name">PrepCheck</span>
+        <span class="brand-tag" data-i18n="brandTag">PCS 72h</span>
+      </a>
+
+      <nav class="main-nav" aria-label="Điều hướng chính">
+        <a href="#quy-trinh" data-i18n="navProcess">Quy trình 72h</a>
+        <a href="#uoc-tinh" data-i18n="navCalculator">Tính mức bảo vệ</a>
+        <a href="#bang-gia" data-i18n="navPricing">Gói thẩm định</a>
+        <a href="#doc-lap" data-i18n="navCharter">Minh bạch</a>
+      </nav>
+
+      <div class="header-actions">
+        <div class="lang-switch" role="group" aria-label="Chọn ngôn ngữ">
+          <button type="button" class="lang-btn is-active" data-lang="vi" aria-pressed="true">VI</button>
+          <button type="button" class="lang-btn" data-lang="en" aria-pressed="false">EN</button>
+        </div>
+        <button type="button" class="btn btn-primary btn-sm" data-open-booking="72h" data-i18n="navCta">
+          Đặt thẩm định
+        </button>
+        <button type="button" class="menu-toggle" id="menuToggle" aria-expanded="false" aria-controls="mobileNav" aria-label="Mở menu">
+          <span></span><span></span>
+        </button>
+      </div>
+    </div>
+
+    <div class="mobile-nav" id="mobileNav" hidden>
+      <a href="#quy-trinh" data-i18n="navProcess">Quy trình 72h</a>
+      <a href="#uoc-tinh" data-i18n="navCalculator">Tính mức bảo vệ</a>
+      <a href="#bang-gia" data-i18n="navPricing">Gói thẩm định</a>
+      <a href="#doc-lap" data-i18n="navCharter">Minh bạch</a>
+      <button type="button" class="btn btn-primary" data-open-booking="72h" data-i18n="navCta">Đặt thẩm định</button>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <!-- HERO -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow">
+            <span class="pulse-dot" aria-hidden="true"></span>
+            <span data-i18n="heroEyebrow">Thẩm định F&amp;B tiền đặt cọc · Hà Nội</span>
+          </p>
+
+          <h1 class="hero-title" data-i18n-html="heroTitle">
+            Đằng sau một quán <em>kín bàn</em>, là dòng tiền thật hay cái bẫy sang nhượng?
+          </h1>
+
+          <p class="hero-lead" data-i18n="heroLead">
+            Kiểm toán lớn bỏ ngỏ phân khúc dưới 1 tỷ. Môi giới lại ăn hoa hồng từ chủ cũ. PrepCheck đứng độc lập về phía người mua: khảo sát ẩn danh 6 ca, đối chiếu POS bằng OCR/AI và rà 10 bẫy hợp đồng mặt bằng trong 72 giờ.
+          </p>
+
+          <div class="hero-actions">
+            <button type="button" class="btn btn-primary" data-open-booking="72h">
+              <span data-i18n="heroPrimaryCta">Đặt lịch thẩm định 72 giờ</span>
+              <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                <path d="M3.5 8H12.5M12.5 8L8.5 4M12.5 8L8.5 12" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </button>
+            <a class="btn btn-secondary" href="#uoc-tinh" data-i18n="heroSecondaryCta">
+              Tính thử rủi ro tiền cọc
+            </a>
+          </div>
+
+          <dl class="hero-metrics">
+            <div class="metric-item">
+              <dt data-i18n="metric1Label">Cam kết xuất báo cáo</dt>
+              <dd class="mono-num">72h <span data-i18n="metric1Sub">hoàn 100% nếu trễ</span></dd>
+            </div>
+            <div class="metric-item">
+              <dt data-i18n="metric2Label">Phân khúc phục vụ</dt>
+              <dd class="mono-num" data-i18n="metric2Val">100tr – 1 tỷ</dd>
+            </div>
+            <div class="metric-item">
+              <dt data-i18n="metric3Label">Độc lập tài chính</dt>
+              <dd class="mono-num"><strong class="mono-num-inline" data-i18n="metric3Val">0đ</strong> <span data-i18n="metric3Sub">từ bên bán quán</span></dd>
+            </div>
+          </dl>
+        </div>
+
+        <!-- Interactive Live Dossier Specimen -->
+        <aside class="dossier-card" aria-label="Mẫu Báo cáo Red Flag Report">
+          <div class="dossier-head">
+            <div>
+              <span class="dossier-kicker" data-i18n="dossierKicker">MẪU BÁO CÁO RED FLAG REPORT</span>
+              <h2 class="dossier-title" id="dossierName">Case #104 · Cà phê Cầu Giấy</h2>
+            </div>
+            <div class="case-tabs" role="tablist" aria-label="Chọn hồ sơ mẫu">
+              <button type="button" class="case-tab is-active" role="tab" aria-selected="true" data-case="caution" data-i18n="caseTab1">Cảnh báo đỏ</button>
+              <button type="button" class="case-tab" role="tab" aria-selected="false" data-case="verified" data-i18n="caseTab2">Tin cậy cao</button>
+            </div>
+          </div>
+
+          <div class="dossier-verdict" id="dossierVerdict">
+            <span class="verdict-badge is-danger" id="verdictBadge">DỪNG CỌC / ĐÀM PHÁN LẠI</span>
+            <span class="verdict-confidence mono-num" id="verdictConfidence">Độ tin cậy: Cao (92%)</span>
+          </div>
+
+          <div class="dossier-stats">
+            <div class="stat-box">
+              <span class="stat-label" data-i18n="statDeclared">Chủ quán rao doanh thu</span>
+              <strong class="stat-val mono-num" id="statDeclared">165 triệu / tháng</strong>
+            </div>
+            <div class="stat-box">
+              <span class="stat-label" data-i18n="statObserved">Khoảng doanh thu thực địa</span>
+              <strong class="stat-val mono-num accent" id="statObserved">88 – 102 triệu</strong>
+            </div>
+          </div>
+
+          <div class="dossier-checks" id="dossierChecks">
+            <div class="check-row">
+              <span class="check-dot is-danger"></span>
+              <div>
+                <strong>Pha ẩn danh 6 ca (T4 &amp; T7)</strong>
+                <p>Lượng khách thực chỉ đạt 54% hóa đơn POS chủ quán gửi mẫu.</p>
+              </div>
+            </div>
+            <div class="check-row">
+              <span class="check-dot is-warn"></span>
+              <div>
+                <strong>Hao mòn máy pha &amp; tủ mát</strong>
+                <p>Áp suất bơm tụt ngưỡng 7.8 bar, dự kiến tốn ~18tr bảo trì trong 3 tháng.</p>
+              </div>
+            </div>
+            <div class="check-row">
+              <span class="check-dot is-danger"></span>
+              <div>
+                <strong>Bẫy hợp đồng mặt bằng #04</strong>
+                <p>Điều khoản cho phép chủ nhà lấy lại mặt bằng báo trước 30 ngày không đền cọc.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="dossier-foot">
+            <span class="mono-num" id="dossierSavings">Tiền cọc tránh mất: 90.000.000đ</span>
+            <button type="button" class="text-link" data-open-booking="72h" data-i18n="dossierCta">
+              Thẩm định quán của bạn →
+            </button>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- MARKET CONTEXT & GAP -->
+    <section class="section section-stone" aria-labelledby="gap-heading">
+      <div class="container">
+        <div class="section-header-split">
+          <div>
+            <p class="eyebrow" data-i18n="gapEyebrow">Khoảng trống thị trường F&amp;B</p>
+            <h2 class="section-title" id="gap-heading" data-i18n="gapTitle">
+              Vì sao người mua quán nhỏ luôn chịu phần thiệt?
+            </h2>
+          </div>
+          <p class="section-aside" data-i18n="gapNote">
+            Dữ liệu iPOS.vn &amp; Nestlé Professional (2024–2026) cùng khảo sát lọc 1.340 tin sang nhượng tại Hà Nội (10/2026) cho thấy mức độ thanh lọc cực cao.
+          </p>
+        </div>
+
+        <div class="editorial-ledger">
+          <article class="ledger-col">
+            <span class="ledger-index mono-num">01</span>
+            <h3 data-i18n="gapCol1Title">Tự đi xem hoặc nghe môi giới</h3>
+            <p class="ledger-cost mono-num" data-i18n="gapCol1Cost">Phí 0đ · Rủi ro mất 100% tiền cọc</p>
+            <p data-i18n="gapCol1Body">
+              Đi xem 1–2 buổi tối rất dễ gặp cảnh chủ cũ thuê người ngồi kín bàn hoặc bơm đơn ảo trên app. Môi giới thu 3%–5% hoa hồng từ người bán nên hiếm khi cảnh báo điểm chết.
+            </p>
+          </article>
+
+          <article class="ledger-col">
+            <span class="ledger-index mono-num">02</span>
+            <h3 data-i18n="gapCol2Title">Kiểm toán / Tư vấn M&amp;A SME</h3>
+            <p class="ledger-cost mono-num" data-i18n="gapCol2Cost">70 – 200 triệu/vụ · Mất 2–4 tuần</p>
+            <p data-i18n="gapCol2Body">
+              Chi phí vượt quá giá trị thương vụ quán nhỏ, chủ yếu đọc sổ sách thuế trên giấy và không có nhân sự trực tiếp đếm khách, đo áp suất máy pha hay test điện lạnh tại quầy.
+            </p>
+          </article>
+
+          <article class="ledger-col is-highlighted">
+            <span class="ledger-index mono-num">03</span>
+            <h3 data-i18n="gapCol3Title">PrepCheck PCS 4 Lớp</h3>
+            <p class="ledger-cost mono-num accent" data-i18n="gapCol3Cost">250k – 4,5 triệu · Trả kết quả sau 72h</p>
+            <p data-i18n="gapCol3Body">
+              Kết hợp nhân sự phân tích tài chính, pháp lý hợp đồng và kỹ sư cơ khí – điện lạnh. Khảo sát ẩn danh trước khi báo bên bán để giữ nguyên hiện trạng thật của quán.
+            </p>
+          </article>
+        </div>
+
+        <div class="fact-strip">
+          <div>
+            <span class="fact-num mono-num">329.500</span>
+            <span class="fact-desc" data-i18n="fact1">Điểm bán F&amp;B toàn quốc (2025), dự báo 333.600 trong 2026</span>
+          </div>
+          <div>
+            <span class="fact-num mono-num">&gt;50.000</span>
+            <span class="fact-desc" data-i18n="fact2">Quán đóng cửa trong nửa đầu năm 2025 (iPOS.vn)</span>
+          </div>
+          <div>
+            <span class="fact-num mono-num">593</span>
+            <span class="fact-desc" data-i18n="fact3">Tin sang nhượng thực tế/tháng tại Hà Nội (100tr – 1 tỷ) sau lọc rác 44,8%</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4-LAYER PCS PROTOCOL (DARK EDITORIAL CONTRAST BAND) -->
+    <section class="section section-dark" id="quy-trinh" aria-labelledby="protocol-heading">
+      <div class="container">
+        <div class="section-header-split">
+          <div>
+            <p class="eyebrow eyebrow-light" data-i18n="protoEyebrow">Hệ thống PCS 4 Lớp</p>
+            <h2 class="section-title title-light" id="protocol-heading" data-i18n="protoTitle">
+              Ẩn danh trước, ủy quyền sau. Không để chủ quán kịp diễn.
+            </h2>
+          </div>
+          <p class="section-aside aside-light" data-i18n="protoAside">
+            Đồng hồ cam kết 72 giờ chỉ bắt đầu đếm sau khi hoàn tất Pha Ẩn danh (1 ngày thường + 1 ngày cuối tuần) và nhận đủ Giấy ủy quyền 3 bên cùng dữ liệu POS.
+          </p>
+        </div>
+
+        <div class="protocol-workbench">
+          <div class="protocol-steps" role="tablist" aria-label="4 lớp thẩm định PCS">
+            <button type="button" class="proto-step is-active" role="tab" aria-selected="true" data-step="0">
+              <span class="proto-num mono-num">LỚP 01</span>
+              <span class="proto-name" data-i18n="step1Title">Khảo sát thực địa ẩn danh (6 ca)</span>
+              <span class="proto-sub" data-i18n="step1Sub">Trước khi thông báo bên bán · Giờ 0</span>
+            </button>
+            <button type="button" class="proto-step" role="tab" aria-selected="false" data-step="1">
+              <span class="proto-num mono-num">LỚP 02</span>
+              <span class="proto-name" data-i18n="step2Title">Đối chiếu POS &amp; hóa đơn OCR/AI</span>
+              <span class="proto-sub" data-i18n="step2Sub">Giờ 12 – 52 · Hóa đơn điện nước, nguyên liệu, Grab/ShopeeFood</span>
+            </button>
+            <button type="button" class="proto-step" role="tab" aria-selected="false" data-step="2">
+              <span class="proto-num mono-num">LỚP 03</span>
+              <span class="proto-name" data-i18n="step3Title">Đo thiết bị &amp; Rà 10 bẫy mặt bằng</span>
+              <span class="proto-sub" data-i18n="step3Sub">Giờ 36 – 64 · Kỹ sư điện lạnh &amp; rà soát hợp đồng thuê</span>
+            </button>
+            <button type="button" class="proto-step" role="tab" aria-selected="false" data-step="3">
+              <span class="proto-num mono-num">LỚP 04</span>
+              <span class="proto-name" data-i18n="step4Title">PrepCheck Benchmark &amp; Red Flag Report</span>
+              <span class="proto-sub" data-i18n="step4Sub">Giờ 64 – 72 · Khoảng doanh thu thực &amp; mức tin cậy</span>
+            </button>
+          </div>
+
+          <div class="protocol-detail" id="protocolDetail" aria-live="polite">
+            <div class="detail-badge mono-num" id="protoBadge">BƯỚC B2 · PHA ẨN DANH</div>
+            <h3 class="detail-title" id="protoTitleText">Đo lưu lượng khách thật khi chủ quán chưa hề hay biết</h3>
+            <p class="detail-body" id="protoBodyText">
+              02 nhân sự khảo sát đóng vai khách hàng bình thường trong 1 ngày thường và 1 ngày cuối tuần (3 khung giờ Sáng – Trưa – Tối) trước khi bên mua thông báo sang nhượng. Quét thêm lịch sử đánh giá Google Maps và phản hồi trên app giao đồ ăn.
+            </p>
+            <ul class="detail-list" id="protoList">
+              <li>Triệt tiêu 100% chiêu thuê người ngồi kín bàn hoặc dồn đơn vào ngày hẹn xem quán.</li>
+              <li>Không quay chụp cận mặt khách hàng, tuân thủ Luật Bảo vệ dữ liệu cá nhân 91/2025/QH15.</li>
+              <li>Chỉ gắn Red Flag từ chối POS nếu sau pha ẩn danh đã có Văn bản Ủy quyền hợp lệ mà bên bán vẫn né tránh.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- INTERACTIVE RISK & ROI CALCULATOR -->
+    <section class="section" id="uoc-tinh" aria-labelledby="calc-heading">
+      <div class="container">
+        <div class="calc-card">
+          <div class="calc-inputs">
+            <p class="eyebrow" data-i18n="calcEyebrow">Ước tính rủi ro &amp; biên độ bảo vệ</p>
+            <h2 class="section-title" id="calc-heading" data-i18n="calcTitle">
+              So sánh chi phí thẩm định với tiền cọc đang đặt cược
+            </h2>
+            <p class="calc-desc" data-i18n="calcDesc">
+              Kéo chọn giá sang nhượng dự kiến và khu vực tại Hà Nội để xem tỷ lệ phí PrepCheck trên tổng vốn thương vụ và mức tiết kiệm tham chiếu.
+            </p>
+
+            <div class="field-group">
+              <div class="field-label-row">
+                <label for="dealPriceRange" data-i18n="calcPriceLabel">Giá sang nhượng / nhượng quyền dự kiến</label>
+                <output class="mono-num field-output" id="dealPriceOutput" for="dealPriceRange">400 triệu đồng</output>
+              </div>
+              <input type="range" id="dealPriceRange" min="100" max="1000" step="25" value="400" />
+              <div class="range-scale mono-num">
+                <span>100tr</span>
+                <span>400tr</span>
+                <span>700tr</span>
+                <span>1.000tr</span>
+              </div>
+            </div>
+
+            <div class="field-row-2">
+              <div class="field-group">
+                <label for="districtSelect" data-i18n="calcDistrictLabel">Khu vực dự kiến (Benchmark Hà Nội)</label>
+                <select id="districtSelect">
+                  <option value="cau-giay">Cầu Giấy (Mật độ cao · Cạnh tranh mạnh)</option>
+                  <option value="dong-da">Đống Đa (Mặt bằng đắt · Chi phí thuê nhạy cảm)</option>
+                  <option value="hoan-kiem">Hoàn Kiếm (Lưu lượng du lịch · Biến động mùa)</option>
+                  <option value="hai-ba-trung">Hai Bà Trưng (Sinh viên &amp; văn phòng)</option>
+                  <option value="thanh-xuan">Thanh Xuân (Khu dân cư · Giao hàng cao)</option>
+                </select>
+              </div>
+
+              <div class="field-group">
+                <label for="posSelect" data-i18n="calcPosLabel">Tình trạng minh bạch từ bên bán</label>
+                <select id="posSelect">
+                  <option value="ready">Chủ quán sẵn sàng mở POS sau khi ủy quyền</option>
+                  <option value="hesitant">Chủ quán né tránh, chỉ gửi ảnh chụp doanh thu</option>
+                  <option value="rush">Bên bán hối thúc đặt cọc gấp trong 48 giờ</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <div class="calc-results" aria-live="polite">
+            <span class="result-kicker mono-num" data-i18n="calcResultKicker">PHÂN TÍCH SƠ BỘ THƯƠNG VỤ</span>
+            <div class="result-main">
+              <div>
+                <span class="result-label" data-i18n="calcDepositRisk">Tiền cọc có nguy cơ mất trắng (10%–20%)</span>
+                <strong class="result-value mono-num danger" id="calcDepositVal">40 – 80 triệu</strong>
+              </div>
+              <div>
+                <span class="result-label" data-i18n="calcNegoSave">Biên độ đàm phán giảm giá (5%–8%)</span>
+                <strong class="result-value mono-num sage" id="calcSaveVal">20 – 32 triệu</strong>
+              </div>
+            </div>
+
+            <div class="result-recommendation">
+              <div class="rec-top">
+                <span data-i18n="calcRecLabel">Gói PrepCheck phù hợp nhất</span>
+                <strong class="mono-num" id="calcTierName">Gói 72 Giờ · 2.500.000đ</strong>
+              </div>
+              <p id="calcTierNote">
+                Chi phí thẩm định chỉ tương đương <strong>0,63%</strong> tổng vốn thương vụ. Đủ 4 lớp PCS để kiểm chứng POS, máy pha và hợp đồng mặt bằng tại Cầu Giấy.
+              </p>
+              <button type="button" class="btn btn-primary btn-full" id="calcBookBtn" data-open-booking="72h">
+                Đặt gói này cho thương vụ của bạn
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PRICING PACKAGES -->
+    <section class="section section-stone" id="bang-gia" aria-labelledby="pricing-heading">
+      <div class="container">
+        <div class="section-header-center">
+          <p class="eyebrow" data-i18n="priceEyebrow">3 Gói Dịch Vụ Minh Bạch</p>
+          <h2 class="section-title" id="pricing-heading" data-i18n="priceTitle">
+            Chi phí cố định, không phụ thuộc việc bạn có chốt mua hay không
+          </h2>
+        </div>
+
+        <div class="pricing-grid">
+          <!-- Tier 1 -->
+          <article class="price-card">
+            <div class="price-head">
+              <span class="tier-tag mono-num">GÓI T1</span>
+              <h3 data-i18n="t1Name">Tự kiểm tra (Self-Audit)</h3>
+              <p class="tier-fit" data-i18n="t1Fit">Dành cho người mới tìm hiểu quán hoặc muốn tự soi vòng đầu trước khi thuê khảo sát.</p>
+            </div>
+            <div class="price-amount">
+              <span class="amount mono-num">250.000đ</span>
+              <span class="unit" data-i18n="perPack">/ bộ công cụ</span>
+            </div>
+            <ul class="price-features">
+              <li data-i18n="t1F1">Checklist 30 điểm soi quán F&amp;B thực chiến</li>
+              <li data-i18n="t1F2">File Excel tự động tính điểm hòa vốn &amp; dòng tiền</li>
+              <li data-i18n="t1F3">Bộ 10 câu hỏi chốt bẫy hợp đồng cho chủ nhà &amp; chủ quán</li>
+            </ul>
+            <button type="button" class="btn btn-secondary btn-full" data-open-booking="t1" data-i18n="t1Cta">
+              Nhận bộ Gói T1
+            </button>
+          </article>
+
+          <!-- Tier 2 (Primary) -->
+          <article class="price-card is-featured">
+            <div class="featured-pill mono-num" data-i18n="recommended">KHUYÊN DÙNG · CHỦ LỰC</div>
+            <div class="price-head">
+              <span class="tier-tag mono-num">GÓI 72 GIỜ</span>
+              <h3 data-i18n="t2Name">Thẩm định Tiêu chuẩn</h3>
+              <p class="tier-fit" data-i18n="t2Fit">Cho thương vụ sang nhượng quán 100 – 500 triệu đồng trên toàn nội thành Hà Nội.</p>
+            </div>
+            <div class="price-amount">
+              <span class="amount mono-num">2.500.000đ</span>
+              <span class="unit" data-i18n="perDeal">/ thương vụ</span>
+            </div>
+            <ul class="price-features">
+              <li data-i18n="t2F1">Khảo sát ẩn danh 6 ca (1 ngày thường + 1 ngày cuối tuần)</li>
+              <li data-i18n="t2F2">Đối chiếu POS, GrabFood/ShopeeFood &amp; hóa đơn bằng OCR/AI</li>
+              <li data-i18n="t2F3">Đo vật lý tủ mát, máy pha, điều hòa &amp; rà 10 bẫy mặt bằng</li>
+              <li data-i18n="t2F4">Hoàn 100% phí nếu trễ đồng hồ cam kết 72 giờ</li>
+            </ul>
+            <button type="button" class="btn btn-primary btn-full" data-open-booking="72h" data-i18n="t2Cta">
+              Đặt Gói 72 Giờ
+            </button>
+          </article>
+
+          <!-- Tier 3 -->
+          <article class="price-card">
+            <div class="price-head">
+              <span class="tier-tag mono-num">GÓI PRO</span>
+              <h3 data-i18n="t3Name">Mở rộng &amp; Đàm phán</h3>
+              <p class="tier-fit" data-i18n="t3Fit">Cho thương vụ 500 triệu – 1 tỷ đồng hoặc mua mô hình nhượng quyền F&amp;B.</p>
+            </div>
+            <div class="price-amount">
+              <span class="amount mono-num">4.500.000đ</span>
+              <span class="unit" data-i18n="perDeal">/ thương vụ</span>
+            </div>
+            <ul class="price-features">
+              <li data-i18n="t3F1">Bao gồm toàn bộ 4 lớp thẩm định của Gói 72 Giờ</li>
+              <li data-i18n="t3F2">Khảo sát đối chứng thêm 3 đối thủ hoặc cơ sở cùng chuỗi</li>
+              <li data-i18n="t3F3">Tham chiếu kho PrepCheck Benchmark theo quận &amp; hỗ trợ trả giá</li>
+            </ul>
+            <button type="button" class="btn btn-secondary btn-full" data-open-booking="pro" data-i18n="t3Cta">
+              Đặt Gói Pro
+            </button>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- INDEPENDENCE CHARTER & FAQ -->
+    <section class="section" id="doc-lap" aria-labelledby="charter-heading">
+      <div class="container charter-grid">
+        <div>
+          <p class="eyebrow" data-i18n="charterEyebrow">Nguyên tắc chống xung đột lợi ích</p>
+          <h2 class="section-title" id="charter-heading" data-i18n="charterTitle">
+            Chủ quán không thể mua nhãn "PrepCheck Verified"
+          </h2>
+          <p class="charter-lead" data-i18n="charterLead">
+            Sự độc lập là tài sản duy nhất khiến một báo cáo thẩm định có giá trị. PrepCheck khóa chặt ba ranh giới pháp lý và tài chính ngay từ ngày đầu.
+          </p>
+
+          <ul class="charter-list">
+            <li>
+              <strong data-i18n="cRule1Title">Chỉ Người mua trả phí</strong>
+              <span data-i18n="cRule1Body">PrepCheck không thu bất kỳ khoản phí nào từ chủ quán cũ để làm đẹp hồ sơ. Mã QR tóm tắt chỉ gắn cho báo cáo đã hoàn tất do người mua đặt.</span>
+            </li>
+            <li>
+              <strong data-i18n="cRule2Title">Đối tác B2B tách rời kết quả deal</strong>
+              <span data-i18n="cRule2Body">Nếu người mua đến qua đối tác giới thiệu, khoản chiết khấu 250.000đ được công khai minh bạch và chỉ phát sinh khi mua gói kiểm tra, không phụ thuộc việc chốt mua quán.</span>
+            </li>
+            <li>
+              <strong data-i18n="cRule3Title">Báo cáo trung lập, chuẩn pháp lý</strong>
+              <span data-i18n="cRule3Body">Chỉ trình bày chênh lệch số liệu ghi nhận và khoảng ước lượng doanh thu kèm mức độ tin cậy, bảo mật dữ liệu POS hai chiều bằng NDA.</span>
+            </li>
+          </ul>
+        </div>
+
+        <div class="faq-stack">
+          <h3 class="faq-heading" data-i18n="faqHeading">Câu hỏi thường gặp</h3>
+
+          <details open>
+            <summary data-i18n="faq1Q">Nếu chủ quán từ chối mở phần mềm POS thì sao?</summary>
+            <p data-i18n="faq1A">
+              Vì PrepCheck đã hoàn tất Pha Ẩn danh 6 ca trước khi báo bên bán, bạn vẫn có dữ liệu lưu lượng thực địa chuẩn xác. Nếu đã xuất trình Giấy ủy quyền hợp lệ mà chủ quán vẫn từ chối mở POS, đội kỹ thuật chuyển sang kiểm số thứ tự hóa đơn giấy, hóa đơn nguyên liệu và gắn cờ cảnh báo Red Flag ở mức tin cậy Trung bình.
+            </p>
+          </details>
+
+          <details>
+            <summary data-i18n="faq2Q">Đồng hồ cam kết hoàn tiền 72 giờ bắt đầu chạy từ lúc nào?</summary>
+            <p data-i18n="faq2A">
+              Để đảm bảo lịch khảo sát ẩn danh luôn phủ đủ 1 ngày thường và 1 ngày cuối tuần không bị kẹt lịch giữa tuần, đồng hồ 72 giờ xuất báo cáo chính thức bắt đầu đếm từ thời điểm hoàn tất khảo sát ẩn danh và nhận đủ Giấy ủy quyền cùng dữ liệu POS từ bên bán.
+            </p>
+          </details>
+
+          <details>
+            <summary data-i18n="faq3Q">PrepCheck hiện phục vụ những khu vực nào?</summary>
+            <p data-i18n="faq3A">
+              Giai đoạn hiện tại đội ngũ 5 thành viên cơ động trực tiếp đảm nhận toàn bộ các quận nội thành Hà Nội (trừ khu vực ngoại thành xa như Thạch Thất, Sơn Tây, Hòa Lạc) trước khi mở rộng thêm cộng tác viên và sang TP.HCM.
+            </p>
+          </details>
+
+          <details>
+            <summary data-i18n="faq4Q">Chi phí khảo sát đồ uống trong pha ẩn danh ai chịu?</summary>
+            <p data-i18n="faq4A">
+              Chi phí đồ uống thực nghiệm trong 6 ca khảo sát ẩn danh và đi lại đã được tính trọn gói trong mức phí 2.500.000đ (Gói 72 giờ) hoặc 4.500.000đ (Gói Pro), không phát sinh phụ phí cho người mua.
+            </p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- FINAL EDITORIAL CTA -->
+    <section class="section section-dark final-cta">
+      <div class="container final-cta-inner">
+        <p class="eyebrow eyebrow-light" data-i18n="finalEyebrow">Đừng đặt cọc bằng cảm tính</p>
+        <h2 class="final-title" data-i18n="finalTitle">
+          Dành 72 giờ kiểm chứng trước khi ký hợp đồng sang nhượng hàng trăm triệu.
+        </h2>
+        <div class="hero-actions center-actions">
+          <button type="button" class="btn btn-primary" data-open-booking="72h" data-i18n="finalCta1">
+            Đặt lịch thẩm định ngay
+          </button>
+          <button type="button" class="btn btn-ghost-light" data-open-booking="t1" data-i18n="finalCta2">
+            Bắt đầu từ Gói T1 (250.000đ)
+          </button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <strong class="brand-name">PrepCheck</strong>
+        <p class="footer-note" data-i18n="footerNote">
+          Dự án Apex Minds · Trường Kinh tế, Đại học Công nghiệp Hà Nội · SE Hackathon Challenge 2026
+        </p>
+      </div>
+      <div class="footer-meta mono-num">
+        <span>Hotline: 0794 161 925</span>
+        <span>cynoanubiz2007@gmail.com</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- NATIVE MODAL DIALOG FOR BOOKING -->
+  <dialog id="bookingDialog" class="booking-dialog" aria-labelledby="dialogTitle">
+    <form method="dialog" class="dialog-panel" id="bookingForm" novalidate>
+      <div class="dialog-header">
+        <div>
+          <span class="dossier-kicker" data-i18n="dlgKicker">ĐĂNG KÝ THẨM ĐỊNH PREPCHECK</span>
+          <h2 id="dialogTitle" data-i18n="dlgTitle">Đặt lịch kiểm tra thương vụ F&amp;B</h2>
+        </div>
+        <button type="button" class="dialog-close" id="closeDialogBtn" aria-label="Đóng hộp thoại">
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+            <path d="M5 5L15 15M15 5L5 15" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+          </svg>
+        </button>
+      </div>
+
+      <div id="bookingFields" class="dialog-body">
+        <div class="field-group">
+          <label for="pkgSelect" data-i18n="dlgPkg">Gói dịch vụ lựa chọn</label>
+          <select id="pkgSelect" name="package" required>
+            <option value="t1">Gói T1 – Tự kiểm tra (250.000đ)</option>
+            <option value="72h" selected>Gói 72 Giờ – Thẩm định tiêu chuẩn (2.500.000đ)</option>
+            <option value="pro">Gói Pro – Mở rộng &amp; Đàm phán (4.500.000đ)</option>
+          </select>
+        </div>
+
+        <div class="field-row-2">
+          <div class="field-group">
+            <label for="buyerName" data-i18n="dlgName">Họ và tên người mua</label>
+            <input id="buyerName" name="name" type="text" required placeholder="Nguyễn Văn A" autocomplete="name" />
+          </div>
+          <div class="field-group">
+            <label for="buyerPhone" data-i18n="dlgPhone">Số điện thoại / Zalo</label>
+            <input id="buyerPhone" name="phone" type="tel" required placeholder="09xx xxx xxx" autocomplete="tel" />
+          </div>
+        </div>
+
+        <div class="field-group">
+          <label for="shopLink" data-i18n="dlgLink">Địa chỉ quán hoặc link tin rao sang nhượng (tùy chọn)</label>
+          <input id="shopLink" name="shop" type="text" placeholder="Ví dụ: Quán cà phê đường Xuân Thủy, Cầu Giấy" />
+        </div>
+
+        <p class="form-error" id="formError" role="alert" hidden></p>
+
+        <div class="dialog-actions">
+          <p class="nda-note" data-i18n="dlgNda">Mọi thông tin quán được bảo mật tuyệt đối; không liên hệ bên bán trước khi xong pha ẩn danh.</p>
+          <button type="submit" class="btn btn-primary" data-i18n="dlgSubmit">Xác nhận đặt lịch</button>
+        </div>
+      </div>
+
+      <div id="bookingSuccess" class="dialog-success" hidden>
+        <div class="success-icon" aria-hidden="true">✓</div>
+        <h3 data-i18n="dlgDoneTitle">Đã ghi nhận yêu cầu thẩm định</h3>
+        <p id="successSummary"></p>
+        <button type="button" class="btn btn-secondary" id="doneCloseBtn" data-i18n="dlgDoneBtn">Đóng cửa sổ</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script src="./app.js" defer></script>
+</body>
+</html>
