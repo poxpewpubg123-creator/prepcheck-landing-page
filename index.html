@@ -17,6 +17,7 @@
   <div class="paper-grain" aria-hidden="true"></div>
 
   <header class="site-header" id="top">
+    <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
     <div class="container header-inner">
       <a class="brand" href="#top" aria-label="PrepCheck Trang chủ">
         <svg class="brand-mark" width="28" height="28" viewBox="0 0 28 28" fill="none" aria-hidden="true">
@@ -61,6 +62,7 @@
   <main id="main-content">
     <!-- HERO -->
     <section class="hero">
+      <canvas class="hero-ambient" id="heroAmbient" aria-hidden="true"></canvas>
       <div class="container hero-grid">
         <div class="hero-copy">
           <p class="eyebrow">
@@ -105,8 +107,10 @@
         </div>
 
         <!-- Interactive Live Dossier Specimen -->
-        <aside class="dossier-card" aria-label="Mẫu Báo cáo Red Flag Report">
-          <div class="dossier-head">
+        <div class="dossier-stage">
+          <aside class="dossier-card" id="dossierCard" aria-label="Mẫu Báo cáo Red Flag Report">
+            <div class="dossier-sheen" aria-hidden="true"></div>
+            <div class="dossier-head">
             <div>
               <span class="dossier-kicker" data-i18n="dossierKicker">MẪU BÁO CÁO RED FLAG REPORT</span>
               <h2 class="dossier-title" id="dossierName">Case #104 · Cà phê Cầu Giấy</h2>
@@ -163,7 +167,8 @@
               Thẩm định quán của bạn →
             </button>
           </div>
-        </aside>
+          </aside>
+        </div>
       </div>
     </section>
 
@@ -183,7 +188,7 @@
         </div>
 
         <div class="editorial-ledger">
-          <article class="ledger-col">
+          <article class="ledger-col" data-reveal>
             <span class="ledger-index mono-num">01</span>
             <h3 data-i18n="gapCol1Title">Tự đi xem hoặc nghe môi giới</h3>
             <p class="ledger-cost mono-num" data-i18n="gapCol1Cost">Phí 0đ · Rủi ro mất 100% tiền cọc</p>
@@ -192,7 +197,7 @@
             </p>
           </article>
 
-          <article class="ledger-col">
+          <article class="ledger-col" data-reveal style="--reveal-delay: 80ms;">
             <span class="ledger-index mono-num">02</span>
             <h3 data-i18n="gapCol2Title">Kiểm toán / Tư vấn M&amp;A SME</h3>
             <p class="ledger-cost mono-num" data-i18n="gapCol2Cost">70 – 200 triệu/vụ · Mất 2–4 tuần</p>
@@ -201,7 +206,7 @@
             </p>
           </article>
 
-          <article class="ledger-col is-highlighted">
+          <article class="ledger-col is-highlighted" data-reveal style="--reveal-delay: 160ms;">
             <span class="ledger-index mono-num">03</span>
             <h3 data-i18n="gapCol3Title">PrepCheck PCS 4 Lớp</h3>
             <p class="ledger-cost mono-num accent" data-i18n="gapCol3Cost">250k – 4,5 triệu · Trả kết quả sau 72h</p>
@@ -212,16 +217,16 @@
         </div>
 
         <div class="fact-strip">
-          <div>
-            <span class="fact-num mono-num">329.500</span>
+          <div data-reveal>
+            <span class="fact-num mono-num" data-count="329500" data-prefix="">329.500</span>
             <span class="fact-desc" data-i18n="fact1">Điểm bán F&amp;B toàn quốc (2025), dự báo 333.600 trong 2026</span>
           </div>
-          <div>
-            <span class="fact-num mono-num">&gt;50.000</span>
+          <div data-reveal style="--reveal-delay: 80ms;">
+            <span class="fact-num mono-num" data-count="50000" data-prefix="&gt;">&gt;50.000</span>
             <span class="fact-desc" data-i18n="fact2">Quán đóng cửa trong nửa đầu năm 2025 (iPOS.vn)</span>
           </div>
-          <div>
-            <span class="fact-num mono-num">593</span>
+          <div data-reveal style="--reveal-delay: 160ms;">
+            <span class="fact-num mono-num" data-count="593" data-prefix="">593</span>
             <span class="fact-desc" data-i18n="fact3">Tin sang nhượng thực tế/tháng tại Hà Nội (100tr – 1 tỷ) sau lọc rác 44,8%</span>
           </div>
         </div>
@@ -334,7 +339,21 @@
           </div>
 
           <div class="calc-results" aria-live="polite">
-            <span class="result-kicker mono-num" data-i18n="calcResultKicker">PHÂN TÍCH SƠ BỘ THƯƠNG VỤ</span>
+            <div class="result-top-row">
+              <span class="result-kicker mono-num" data-i18n="calcResultKicker">PHÂN TÍCH SƠ BỘ THƯƠNG VỤ</span>
+              <span class="gauge-pill mono-num" id="calcRatioPill">0,63% vốn</span>
+            </div>
+
+            <div class="risk-meter" aria-hidden="true">
+              <div class="risk-meter-track">
+                <div class="risk-meter-fill" id="riskMeterFill" style="width: 55%;"></div>
+              </div>
+              <div class="risk-meter-labels mono-num">
+                <span data-i18n="meterLow">Rủi ro thấp</span>
+                <span data-i18n="meterHigh">Cảnh báo cao</span>
+              </div>
+            </div>
+
             <div class="result-main">
               <div>
                 <span class="result-label" data-i18n="calcDepositRisk">Tiền cọc có nguy cơ mất trắng (10%–20%)</span>
@@ -375,7 +394,7 @@
 
         <div class="pricing-grid">
           <!-- Tier 1 -->
-          <article class="price-card">
+          <article class="price-card" data-reveal>
             <div class="price-head">
               <span class="tier-tag mono-num">GÓI T1</span>
               <h3 data-i18n="t1Name">Tự kiểm tra (Self-Audit)</h3>
@@ -396,7 +415,7 @@
           </article>
 
           <!-- Tier 2 (Primary) -->
-          <article class="price-card is-featured">
+          <article class="price-card is-featured" data-reveal style="--reveal-delay: 80ms;">
             <div class="featured-pill mono-num" data-i18n="recommended">KHUYÊN DÙNG · CHỦ LỰC</div>
             <div class="price-head">
               <span class="tier-tag mono-num">GÓI 72 GIỜ</span>
@@ -419,7 +438,7 @@
           </article>
 
           <!-- Tier 3 -->
-          <article class="price-card">
+          <article class="price-card" data-reveal style="--reveal-delay: 160ms;">
             <div class="price-head">
               <span class="tier-tag mono-num">GÓI PRO</span>
               <h3 data-i18n="t3Name">Mở rộng &amp; Đàm phán</h3>

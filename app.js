@@ -261,6 +261,8 @@
       calcDistrictLabel: 'Khu vực dự kiến (Benchmark Hà Nội)',
       calcPosLabel: 'Tình trạng minh bạch từ bên bán',
       calcResultKicker: 'PHÂN TÍCH SƠ BỘ THƯƠNG VỤ',
+      meterLow: 'Rủi ro thấp',
+      meterHigh: 'Cảnh báo cao',
       calcDepositRisk: 'Tiền cọc có nguy cơ mất trắng (10%–20%)',
       calcNegoSave: 'Biên độ đàm phán giảm giá (5%–8%)',
       calcRecLabel: 'Gói PrepCheck phù hợp nhất',
@@ -381,6 +383,8 @@
       calcDistrictLabel: 'Target district (Hanoi Benchmark)',
       calcPosLabel: 'Seller transparency posture',
       calcResultKicker: 'PRELIMINARY DEAL EXPOSURE',
+      meterLow: 'Low exposure',
+      meterHigh: 'High risk',
       calcDepositRisk: 'Deposit at risk (10%–20%)',
       calcNegoSave: 'Expected price leverage (5%–8%)',
       calcRecLabel: 'Recommended PrepCheck tier',
@@ -484,6 +488,12 @@
 
   function renderProtocol() {
     const item = PROTOCOLS[currentLang][currentStep];
+    const panel = $('#protocolDetail');
+    if (panel) {
+      panel.classList.remove('is-swapping');
+      void panel.offsetWidth;
+      panel.classList.add('is-swapping');
+    }
     $('#protoBadge').textContent = item.badge;
     $('#protoTitleText').textContent = item.title;
     $('#protoBodyText').textContent = item.body;
@@ -538,6 +548,19 @@
     $('#calcBookBtn').textContent = currentLang === 'vi'
       ? `Đặt ${isPro ? 'Gói Pro' : 'Gói 72 Giờ'} cho thương vụ này`
       : `Book ${isPro ? 'Pro Tier' : '72h Tier'} for this deal`;
+
+    const ratioPill = $('#calcRatioPill');
+    if (ratioPill) {
+      ratioPill.textContent = currentLang === 'vi' ? `${ratioPct}% vốn` : `${ratioPct}% of deal`;
+    }
+
+    const meterFill = $('#riskMeterFill');
+    if (meterFill) {
+      const baseRisk = ((priceM - 100) / 900) * 52 + 24;
+      const postureBonus = posPosture === 'rush' ? 24 : posPosture === 'hesitant' ? 14 : 0;
+      const pct = Math.min(98, Math.max(18, Math.round(baseRisk + postureBonus)));
+      meterFill.style.width = `${pct}%`;
+    }
 
     const noteEl = $('#calcTierNote');
     if (currentLang === 'vi') {
@@ -744,6 +767,270 @@
       : `Thank you, ${name}. Your ${pkg}${shop ? ` request for "${shop}"` : ''} is queued. Reach 0794 161 925 anytime to initiate the mystery audit.`;
   });
 
+  // --------------------------------------------------------------------------
+  // 3D Depth, Ambient Perspective Canvas & Scroll Kinetics
+  // --------------------------------------------------------------------------
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  function initScrollProgress() {
+    const update = () => {
+      const doc = document.documentElement;
+      const scrollable = doc.scrollHeight - window.innerHeight;
+      const progress = scrollable > 0 ? Math.min(1, Math.max(0, window.scrollY / scrollable)) : 0;
+      doc.style.setProperty('--scroll-progress', progress.toFixed(4));
+    };
+    update();
+    window.addEventListener('scroll', update, { passive: true });
+    window.addEventListener('resize', update, { passive: true });
+  }
+
+  function animateCounter(el) {
+    const target = Number(el.dataset.count);
+    if (!target || reducedMotion) return;
+    const prefix = el.dataset.prefix || '';
+    const start = performance.now();
+    const duration = 900;
+    const fmt = (n) => n.toString().replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+
+    const tick = (now) => {
+      const p = Math.min(1, (now - start) / duration);
+      const eased = 1 - Math.pow(1 - p, 3);
+      el.textContent = `${prefix}${fmt(Math.round(target * eased))}`;
+      if (p < 1) requestAnimationFrame(tick);
+    };
+    requestAnimationFrame(tick);
+  }
+
+  function initReveals() {
+    const targets = $$('[data-reveal]');
+    if (!targets.length) return;
+    if (reducedMotion || !('IntersectionObserver' in window)) {
+      targets.forEach((el) => el.classList.add('is-visible'));
+      return;
+    }
+
+    const obs = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (!entry.isIntersecting) return;
+          entry.target.classList.add('is-visible');
+          entry.target.querySelectorAll('[data-count]').forEach((numEl) => {
+            if (!numEl.dataset.counted) {
+              numEl.dataset.counted = '1';
+              animateCounter(numEl);
+            }
+          });
+          obs.unobserve(entry.target);
+        });
+      },
+      { threshold: 0.14, rootMargin: '0px 0px -30px 0px' }
+    );
+
+    targets.forEach((el) => obs.observe(el));
+  }
+
+  function initDossier3D() {
+    const card = $('#dossierCard');
+    if (!card || reducedMotion) return;
+
+    let targetRx = 0;
+    let targetRy = -2.2;
+    let currentRx = 0;
+    let currentRy = -2.2;
+    let hovering = false;
+    let targetMx = 65;
+    let targetMy = 25;
+    let currentMx = 65;
+    let currentMy = 25;
+
+    const canHover = window.matchMedia('(hover: hover)').matches;
+    if (canHover) {
+      card.addEventListener('pointerenter', () => {
+        hovering = true;
+        card.style.setProperty('--sheen-alpha', '0.85');
+      });
+      card.addEventListener('pointermove', (e) => {
+        const rect = card.getBoundingClientRect();
+        const nx = (e.clientX - rect.left) / rect.width;
+        const ny = (e.clientY - rect.top) / rect.height;
+        targetRy = (nx - 0.5) * 11;
+        targetRx = (0.5 - ny) * 9;
+        targetMx = nx * 100;
+        targetMy = ny * 100;
+      });
+      card.addEventListener('pointerleave', () => {
+        hovering = false;
+        targetRx = 0;
+        targetRy = -2.2;
+        card.style.setProperty('--sheen-alpha', '0.45');
+      });
+    }
+
+    const startTime = performance.now();
+    function frame(now) {
+      const t = (now - startTime) / 1000;
+      const idleFloatY = Math.sin(t * 1.15) * 5.5;
+      const idleRx = hovering ? 0 : Math.cos(t * 0.85) * 1.3;
+      const idleRy = hovering ? 0 : Math.sin(t * 0.7) * 1.6;
+
+      currentRx += (targetRx + idleRx - currentRx) * 0.09;
+      currentRy += (targetRy + idleRy - currentRy) * 0.09;
+      currentMx += (targetMx - currentMx) * 0.12;
+      currentMy += (targetMy - currentMy) * 0.12;
+
+      card.style.transform = `translate3d(0, ${idleFloatY.toFixed(2)}px, 0) rotateX(${currentRx.toFixed(
+        2
+      )}deg) rotateY(${currentRy.toFixed(2)}deg)`;
+      card.style.setProperty('--mx', `${currentMx.toFixed(1)}%`);
+      card.style.setProperty('--my', `${currentMy.toFixed(1)}%`);
+
+      requestAnimationFrame(frame);
+    }
+    requestAnimationFrame(frame);
+  }
+
+  function initCardMicroTilt() {
+    if (reducedMotion || !window.matchMedia('(hover: hover)').matches) return;
+    $$('.price-card, .ledger-col').forEach((card) => {
+      card.addEventListener('pointermove', (e) => {
+        const rect = card.getBoundingClientRect();
+        const nx = (e.clientX - rect.left) / rect.width - 0.5;
+        const ny = (e.clientY - rect.top) / rect.height - 0.5;
+        card.style.transform = `perspective(900px) translate3d(0, -4px, 0) rotateX(${(-ny * 4.5).toFixed(
+          2
+        )}deg) rotateY(${(nx * 5.5).toFixed(2)}deg)`;
+      });
+      card.addEventListener('pointerleave', () => {
+        card.style.transform = '';
+      });
+    });
+  }
+
+  function initHeroCanvas() {
+    const canvas = $('#heroAmbient');
+    if (!canvas || reducedMotion) return;
+    const ctx = canvas.getContext('2d');
+    if (!ctx) return;
+
+    let width = 0;
+    let height = 0;
+    let dpr = Math.min(window.devicePixelRatio || 1, 2);
+    let pointerX = 0;
+    let pointerY = 0;
+    let isHeroVisible = true;
+
+    const nodes = Array.from({ length: 34 }, (_, i) => ({
+      x: ((i * 73) % 100) / 100 - 0.5,
+      y: ((i * 41) % 100) / 100 - 0.5,
+      z: ((i * 29) % 100) / 100,
+      phase: i * 0.65,
+      accent: i % 5 === 0,
+    }));
+
+    function resize() {
+      const rect = canvas.parentElement.getBoundingClientRect();
+      width = rect.width;
+      height = rect.height;
+      dpr = Math.min(window.devicePixelRatio || 1, 2);
+      canvas.width = Math.max(1, Math.floor(width * dpr));
+      canvas.height = Math.max(1, Math.floor(height * dpr));
+    }
+
+    resize();
+    window.addEventListener('resize', resize, { passive: true });
+    window.addEventListener(
+      'pointermove',
+      (e) => {
+        pointerX = e.clientX / Math.max(1, window.innerWidth) - 0.5;
+        pointerY = e.clientY / Math.max(1, window.innerHeight) - 0.5;
+      },
+      { passive: true }
+    );
+
+    if ('IntersectionObserver' in window) {
+      const heroObs = new IntersectionObserver(
+        (entries) => {
+          isHeroVisible = entries[0].isIntersecting;
+        },
+        { threshold: 0.01 }
+      );
+      heroObs.observe(canvas.parentElement);
+    }
+
+    const start = performance.now();
+    function draw(now) {
+      requestAnimationFrame(draw);
+      if (!isHeroVisible || width < 10) return;
+
+      const t = (now - start) / 1000;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      ctx.clearRect(0, 0, width, height);
+
+      const angleY = t * 0.08 + pointerX * 0.35;
+      const angleX = pointerY * 0.22;
+      const cosY = Math.cos(angleY);
+      const sinY = Math.sin(angleY);
+      const cosX = Math.cos(angleX);
+      const sinX = Math.sin(angleX);
+
+      const projected = nodes.map((n) => {
+        const wx = n.x * 1.15;
+        const wy = n.y * 0.9 + Math.sin(t * 0.7 + n.phase) * 0.04;
+        const wz = n.z - 0.5;
+
+        const rx = wx * cosY - wz * sinY;
+        const rz1 = wx * sinY + wz * cosY;
+        const ry = wy * cosX - rz1 * sinX;
+        const rz = wy * sinX + rz1 * cosX;
+
+        const depth = 1.65 / (2.15 + rz);
+        return {
+          sx: width * 0.52 + rx * width * 0.68 * depth,
+          sy: height * 0.5 + ry * height * 0.75 * depth,
+          r: Math.max(1.2, 2.7 * depth),
+          alpha: Math.min(0.32, Math.max(0.05, 0.22 * depth)),
+          accent: n.accent,
+        };
+      });
+
+      for (let i = 0; i < projected.length; i++) {
+        for (let j = i + 1; j < projected.length; j++) {
+          const dx = projected[i].sx - projected[j].sx;
+          const dy = projected[i].sy - projected[j].sy;
+          const distSq = dx * dx + dy * dy;
+          if (distSq < 21000) {
+            const lineAlpha = (1 - distSq / 21000) * 0.075;
+            ctx.strokeStyle =
+              projected[i].accent || projected[j].accent
+                ? `rgba(217, 93, 57, ${lineAlpha.toFixed(3)})`
+                : `rgba(20, 20, 19, ${lineAlpha.toFixed(3)})`;
+            ctx.lineWidth = 1;
+            ctx.beginPath();
+            ctx.moveTo(projected[i].sx, projected[i].sy);
+            ctx.lineTo(projected[j].sx, projected[j].sy);
+            ctx.stroke();
+          }
+        }
+      }
+
+      projected.forEach((p) => {
+        ctx.fillStyle = p.accent
+          ? `rgba(217, 93, 57, ${(p.alpha * 1.35).toFixed(3)})`
+          : `rgba(20, 20, 19, ${p.alpha.toFixed(3)})`;
+        ctx.beginPath();
+        ctx.arc(p.sx, p.sy, p.r, 0, Math.PI * 2);
+        ctx.fill();
+      });
+    }
+
+    requestAnimationFrame(draw);
+  }
+
   // Init
   applyLanguage('vi');
+  initScrollProgress();
+  initReveals();
+  initDossier3D();
+  initCardMicroTilt();
+  initHeroCanvas();
 })();

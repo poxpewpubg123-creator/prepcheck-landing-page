@@ -109,6 +109,19 @@ body {
   border-bottom: 1px solid var(--border);
 }
 
+.scroll-progress {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 2.5px;
+  background: linear-gradient(90deg, var(--accent), #E09F3E, var(--sage));
+  transform: scaleX(var(--scroll-progress, 0));
+  transform-origin: left center;
+  pointer-events: none;
+  z-index: 45;
+}
+
 .header-inner {
   display: flex;
   align-items: center;
@@ -301,10 +314,23 @@ body {
 
 /* Hero */
 .hero {
+  position: relative;
+  overflow: hidden;
   padding: clamp(42px, 6vw, 84px) 0 clamp(56px, 7vw, 96px);
 }
 
+.hero-ambient {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 0;
+}
+
 .hero-grid {
+  position: relative;
+  z-index: 1;
   display: grid;
   grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
   gap: clamp(28px, 4.5vw, 56px);
@@ -334,6 +360,18 @@ body {
   border-radius: 50%;
   background: var(--accent);
   box-shadow: 0 0 0 4px var(--accent-soft);
+  animation: pulseRing 2.4s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+
+@keyframes pulseRing {
+  0%, 100% {
+    transform: scale(1);
+    box-shadow: 0 0 0 4px rgba(217, 93, 57, 0.14);
+  }
+  50% {
+    transform: scale(1.16);
+    box-shadow: 0 0 0 8px rgba(217, 93, 57, 0.04);
+  }
 }
 
 .hero-title {
@@ -398,13 +436,78 @@ body {
   font-weight: inherit;
 }
 
-/* Interactive Dossier Card */
+/* Interactive Dossier Card (2.5D / 3D Stage) */
+.dossier-stage {
+  perspective: 1200px;
+}
+
 .dossier-card {
+  position: relative;
   background: var(--bg-white);
   border: 1px solid var(--border);
   border-radius: var(--radius-lg);
   padding: clamp(20px, 3vw, 28px);
   box-shadow: var(--shadow-elevated);
+  transform-style: preserve-3d;
+  will-change: transform;
+  transition: box-shadow 260ms ease;
+}
+
+.dossier-card:hover {
+  box-shadow:
+    0 6px 14px rgba(20, 20, 19, 0.06),
+    0 32px 68px -16px rgba(20, 20, 19, 0.18);
+}
+
+.dossier-sheen {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  background: radial-gradient(
+    360px circle at var(--mx, 65%) var(--my, 25%),
+    rgba(217, 93, 57, 0.09),
+    transparent 65%
+  );
+  opacity: var(--sheen-alpha, 0.45);
+  transition: opacity 220ms ease;
+}
+
+.dossier-head,
+.dossier-foot {
+  transform: translateZ(10px);
+}
+
+.dossier-verdict,
+.dossier-stats {
+  transform: translateZ(20px);
+}
+
+.dossier-checks {
+  transform: translateZ(14px);
+}
+
+.dossier-checks .check-row {
+  animation: checkSlideIn 380ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.dossier-checks .check-row:nth-child(2) {
+  animation-delay: 55ms;
+}
+
+.dossier-checks .check-row:nth-child(3) {
+  animation-delay: 110ms;
+}
+
+@keyframes checkSlideIn {
+  from {
+    opacity: 0;
+    transform: translate3d(12px, 6px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
 }
 
 .dossier-head {
@@ -903,12 +1006,55 @@ input:focus {
   padding: 24px;
 }
 
+.result-top-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
 .result-kicker {
   display: block;
   font-size: 0.7rem;
   letter-spacing: 0.08em;
   color: var(--ink-muted);
+  margin-bottom: 0;
+}
+
+.gauge-pill {
+  font-size: 0.72rem;
+  font-weight: 600;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
+.risk-meter {
   margin-bottom: 16px;
+}
+
+.risk-meter-track {
+  height: 7px;
+  border-radius: 999px;
+  background: rgba(20, 20, 19, 0.08);
+  overflow: hidden;
+}
+
+.risk-meter-fill {
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--sage) 0%, #E09F3E 52%, var(--accent) 100%);
+  transition: width 360ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.risk-meter-labels {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.68rem;
+  color: var(--ink-muted);
+  margin-top: 5px;
 }
 
 .result-main {
@@ -979,6 +1125,51 @@ input:focus {
   padding: 28px;
   display: flex;
   flex-direction: column;
+  transform-style: preserve-3d;
+  transition: transform 280ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 280ms ease, border-color 220ms ease;
+}
+
+.price-card:hover,
+.ledger-col:hover {
+  box-shadow: var(--shadow-elevated);
+}
+
+.ledger-col {
+  background: var(--bg-cream);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 26px;
+  transform-style: preserve-3d;
+  transition: transform 280ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 280ms ease;
+}
+
+.protocol-detail.is-swapping {
+  animation: detailSwap 340ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes detailSwap {
+  from {
+    opacity: 0.35;
+    transform: translate3d(0, 10px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+/* Scroll Reveal */
+[data-reveal] {
+  opacity: 0;
+  transform: translate3d(0, 22px, 0);
+  transition:
+    opacity 540ms cubic-bezier(0.22, 1, 0.36, 1) var(--reveal-delay, 0ms),
+    transform 620ms cubic-bezier(0.22, 1, 0.36, 1) var(--reveal-delay, 0ms);
+}
+
+[data-reveal].is-visible {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
 }
 
 .price-card.is-featured {
@@ -1340,6 +1531,11 @@ input:focus {
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
+  }
+
+  [data-reveal] {
+    opacity: 1;
+    transform: none;
   }
 
   *, *::before, *::after {
